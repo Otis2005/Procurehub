@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProcureHub — Smart eProcurement Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D1117;
+    --ink-soft: #1C2333;
+    --surface: #F5F3EE;
+    --surface-2: #EAE7DF;
+    --teal: #00A98F;
+    --teal-dark: #007D6A;
+    --teal-glow: rgba(0,169,143,0.15);
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+    --coral: #F45B4F;
+    --text-main: #0D1117;
+    --text-muted: #5C6370;
+    --text-light: #9CA3AF;
+    --white: #FFFFFF;
+    --card-bg: rgba(255,255,255,0.85);
+    --border: rgba(0,0,0,0.08);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.10);
+    --shadow-lg: 0 24px 64px rgba(0,0,0,0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --nav-h: 72px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    background: var(--surface);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,h2,h3,h4,h5 { font-family: 'Outfit', sans-serif; line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; }
+  p, li, span, a, button, input { letter-spacing: -0.01em; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    padding: 0 5%;
+    background: rgba(245,243,238,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800; font-size: 1.35rem;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); display: inline-block; }
+  .nav-links { display: flex; gap: 36px; margin-left: auto; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; transition: color .2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 50px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.875rem; cursor: pointer; border: none; text-decoration: none; transition: all .2s; letter-spacing: 0; }
+  .btn-primary { background: var(--teal); color: white; }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,169,143,0.35); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-lg { padding: 15px 32px; font-size: 1rem; }
+  .btn-amber { background: var(--amber); color: var(--ink); }
+  .btn-amber:hover { background: #D97706; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: var(--nav-h) 5% 0;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 10%; right: -5%; width: 55%; height: 80%;
+    background: radial-gradient(ellipse at center, var(--teal-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-glow); border: 1px solid rgba(0,169,143,0.3);
+    color: var(--teal-dark); padding: 6px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 800; color: var(--ink);
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero-title .accent { color: var(--teal); position: relative; }
+  .hero-title .accent::after {
+    content: '';
+    position: absolute; bottom: 2px; left: 0; right: 0; height: 3px;
+    background: var(--teal); border-radius: 2px; opacity: 0.4;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--text-muted); max-width: 500px; margin-bottom: 36px; line-height: 1.75;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.3s both; }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 52px;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .stat-item .stat-num { font-family: 'Outfit', sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .stat-item .stat-lbl { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative; animation: fadeRight 0.8s ease 0.2s both;
+  }
+  .hero-card-main {
+    background: var(--white); border-radius: 24px; padding: 28px;
+    box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+    position: relative; z-index: 2;
+  }
+  .tender-item {
+    display: flex; align-items: center; gap: 14px; padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tender-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .tender-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .ti-green { background: #D1FAE5; }
+  .ti-amber { background: #FEF3C7; }
+  .ti-blue { background: #DBEAFE; }
+  .ti-coral { background: #FEE2E2; }
+  .tender-info h4 { font-family: 'Outfit', sans-serif; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+  .tender-info p { font-size: 0.78rem; color: var(--text-muted); }
+  .tender-badge { margin-left: auto; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 0.72rem; font-weight: 700; font-family: 'Outfit', sans-serif; }
+  .badge-open { background: #D1FAE5; color: #065F46; }
+  .badge-closing { background: #FEF3C7; color: #92400E; }
+  .badge-new { background: #DBEAFE; color: #1E40AF; }
+  .badge-awarded { background: #EDE9FE; color: #5B21B6; }
+
+  .float-card {
+    position: absolute; background: var(--white); border-radius: var(--radius); padding: 16px 20px;
+    box-shadow: var(--shadow-md); border: 1px solid var(--border); z-index: 3;
+  }
+  .float-card-1 { top: -20px; right: -20px; min-width: 160px; }
+  .float-card-2 { bottom: -20px; left: -20px; min-width: 180px; }
+  .float-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; }
+  .float-card .big { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--teal); letter-spacing: -0.03em; }
+  .float-card .mpesa { font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 700; color: #4CAF50; display: flex; align-items: center; gap: 6px; }
+  .mpesa-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; animation: pulse 1.5s ease infinite; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 12px;
+  }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--ink); margin-bottom: 16px; }
+  .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 560px; line-height: 1.75; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; flex-wrap: wrap; gap: 20px; }
+
+  /* ── HOW IT WORKS ── */
+  .how-bg { background: var(--ink); }
+  .how-bg .section-label { color: var(--teal); }
+  .how-bg .section-title { color: white; }
+  .how-bg .section-sub { color: rgba(255,255,255,0.55); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; margin-top: 60px; }
+  .step-card {
+    background: var(--ink-soft); padding: 36px 28px;
+    position: relative; overflow: hidden;
+    transition: background .25s;
+  }
+  .step-card:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .step-card:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+  .step-card:hover { background: #222D42; }
+  .step-num {
+    font-family: 'Outfit', sans-serif; font-size: 4rem; font-weight: 800;
+    color: rgba(255,255,255,0.06); position: absolute; top: 12px; right: 20px; line-height: 1;
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 20px; }
+  .step-card h3 { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 10px; }
+  .step-card p { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* ── TENDERS ── */
+  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .filter-btn {
+    padding: 8px 20px; border-radius: 50px; border: 1.5px solid var(--border);
+    background: var(--white); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all .2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .filter-btn.active { background: var(--teal); color: white; border-color: var(--teal); }
+  .filter-btn:hover:not(.active) { border-color: var(--teal); color: var(--teal); }
+
+  .tenders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .tender-card {
+    background: var(--white); border-radius: var(--radius); padding: 24px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .tender-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .tc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .tc-category { font-size: 0.75rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.05em; }
+  .tc-title { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin: 6px 0 12px; line-height: 1.4; letter-spacing: -0.01em; }
+  .tc-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .tc-meta-item { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+  .tc-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .tc-value { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  .tc-value-lbl { font-size: 0.72rem; color: var(--text-muted); }
+
+  /* ── SUPPLIERS / BUYERS ── */
+  .ratings-section { background: var(--surface-2); }
+  .ratings-tabs { display: flex; gap: 0; margin-bottom: 50px; background: var(--border); border-radius: 50px; display: inline-flex; padding: 4px; }
+  .rtab {
+    padding: 10px 28px; border-radius: 50px; font-family: 'Outfit', sans-serif; font-weight: 600;
+    font-size: 0.9rem; cursor: pointer; border: none; background: transparent; transition: all .2s;
+    color: var(--text-muted);
+  }
+  .rtab.active { background: var(--white); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+  .rated-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .rated-card {
+    background: var(--white); border-radius: var(--radius); padding: 24px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    transition: transform .25s, box-shadow .25s; position: relative; overflow: hidden;
+  }
+  .rated-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .rated-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+  }
+  .rc-rank {
+    position: absolute; top: 16px; right: 16px;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 800;
+  }
+  .rank-gold { background: #FEF3C7; color: #92400E; }
+  .rank-silver { background: #F3F4F6; color: #374151; }
+  .rank-bronze { background: #FEF3C7; color: #78350F; }
+  .rc-avatar {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 14px;
+  }
+  .rc-name { font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .rc-type { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; }
+  .rc-stars { color: var(--amber); font-size: 0.85rem; margin-bottom: 12px; letter-spacing: 2px; }
+  .rc-stats { display: flex; gap: 16px; }
+  .rc-stat .v { font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  .rc-stat .l { font-size: 0.72rem; color: var(--text-muted); }
+  .rc-verified { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; font-size: 0.75rem; font-weight: 600; color: var(--teal); }
+
+  /* ── PAYMENT ── */
+  .payment-section { background: linear-gradient(135deg, #0D1117 0%, #1a2744 100%); }
+  .payment-section .section-title { color: white; }
+  .payment-section .section-sub { color: rgba(255,255,255,0.5); }
+  .payment-section .section-label { color: #4CAF50; }
+  .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 60px; }
+  .payment-visual {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 32px;
+  }
+  .mpesa-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .mpesa-logo {
+    background: #4CAF50; border-radius: 12px; width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  }
+  .mpesa-header h3 { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 700; color: white; }
+  .mpesa-header p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .pay-step { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .pay-step:last-child { border-bottom: none; }
+  .pay-step-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pay-step-text h4 { font-size: 0.875rem; font-weight: 600; color: white; }
+  .pay-step-text p { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  .pay-features { display: grid; gap: 18px; }
+  .pay-feat { display: flex; align-items: flex-start; gap: 14px; }
+  .pay-feat-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(76,175,80,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .pay-feat h4 { font-size: 0.95rem; font-weight: 600; color: white; margin-bottom: 4px; }
+  .pay-feat p { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .coming-soon { display: inline-block; background: rgba(245,158,11,0.2); color: var(--amber); padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-left: 8px; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--teal); padding: 80px 5%; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'PROCUREHUB';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Outfit', sans-serif; font-size: 12rem; font-weight: 800;
+    color: rgba(255,255,255,0.06); white-space: nowrap; pointer-events: none;
+  }
+  .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: white; margin-bottom: 16px; }
+  .cta-section p { color: rgba(255,255,255,0.75); font-size: 1.05rem; max-width: 500px; margin: 0 auto 36px; }
+  .cta-section .btn-white { background: white; color: var(--teal); font-weight: 700; }
+  .cta-section .btn-white:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 60px 5% 32px; color: rgba(255,255,255,0.5);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .footer-brand .nav-logo { color: white; margin-bottom: 14px; }
+  .footer-brand p { font-size: 0.875rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-family: 'Outfit', sans-serif; font-size: 0.875rem; font-weight: 700; color: white; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .footer-col a { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 10px; transition: color .2s; }
+  .footer-col a:hover { color: var(--teal); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 16px; }
+  .footer-bottom p { font-size: 0.82rem; }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; text-decoration: none; transition: background .2s;
+  }
+  .social-btn:hover { background: var(--teal); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateX(32px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero-visual { animation: float 6s ease-in-out infinite, fadeRight 0.8s ease 0.2s both; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding-top: calc(var(--nav-h) + 20px); }
+    .hero-visual { display: none; }
+    .payment-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .step-card:first-child, .step-card:last-child { border-radius: 0; }
+    .steps-grid { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-bar-wrap {
+    background: var(--white); border-radius: 14px; padding: 8px 8px 8px 20px;
+    display: flex; align-items: center; box-shadow: var(--shadow-md); border: 1px solid var(--border);
+    max-width: 600px; margin: 40px 0 0;
+    animation: fadeUp 0.7s ease 0.35s both;
+  }
+  .search-bar-wrap input {
+    flex: 1; border: none; outline: none; font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; background: transparent; color: var(--ink);
+  }
+  .search-bar-wrap input::placeholder { color: var(--text-light); }
+
+  /* Notice bar */
+  .notice-bar {
+    background: var(--amber-light); border-bottom: 1px solid rgba(245,158,11,0.3);
+    padding: 10px 5%; display: flex; align-items: center; gap: 10px; justify-content: center;
+    font-size: 0.83rem; font-weight: 500; color: #92400E;
+  }
+  .notice-bar .tag { background: var(--amber); color: white; padding: 2px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
+
+  /* Buyers panel */
+  .buyers-panel { display: none; }
+  .buyers-panel.active { display: grid; }
+
+  /* ── STICKY WHATSAPP ── */
+  .wa-sticky {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .wa-bubble-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    animation: waPulse 2.5s ease infinite;
+    transition: transform .2s;
+  }
+  .wa-bubble-btn:hover { transform: scale(1.1); }
+  .wa-tooltip {
+    background: var(--ink); color: white; padding: 8px 16px;
+    border-radius: 10px; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 6px 36px rgba(37,211,102,0.7); }
+  }
+
+  /* ── LEAD MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(13,17,23,0.65); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--white); border-radius: 24px; width: 100%; max-width: 500px;
+    box-shadow: var(--shadow-lg); overflow: hidden; position: relative;
+    animation: fadeUp 0.35s ease both;
+  }
+  .modal-header {
+    background: linear-gradient(135deg, #0D1117 0%, #1a2744 100%);
+    padding: 32px 32px 24px; position: relative;
+  }
+  .modal-header h2 { color: white; font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+  .modal-header p { color: rgba(255,255,255,0.5); font-size: 0.875rem; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+    border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: white;
+    font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.2); }
+  .modal-body { padding: 28px 32px 32px; }
+  .form-field { margin-bottom: 18px; }
+  .form-field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%; padding: 12px 16px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.9rem;
+    color: var(--ink); background: var(--surface); outline: none; transition: border-color .2s;
+    -webkit-appearance: none;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--teal); }
+  .form-field textarea { resize: none; height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .role-btns { display: flex; gap: 10px; margin-top: 4px; }
+  .role-btn {
+    flex: 1; padding: 11px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--surface); font-family: 'Nunito', sans-serif; font-size: 0.85rem;
+    font-weight: 600; cursor: pointer; transition: all .2s; text-align: center; color: var(--text-muted);
+  }
+  .role-btn.selected { background: var(--teal-glow); border-color: var(--teal); color: var(--teal); }
+  .wa-submit-btn {
+    width: 100%; padding: 15px; background: #25D366; color: white; border: none;
+    border-radius: 12px; font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 6px;
+  }
+  .wa-submit-btn:hover { background: #1DB954; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+  .modal-trust { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 0.76rem; color: var(--text-muted); }
+  .modal-trust .dot { width: 6px; height: 6px; border-radius: 50%; background: #25D366; }
+
+  /* WhatsApp funnel step highlight */
+  .wa-funnel-step { opacity: 0.5; transition: opacity .3s; }
+  .wa-funnel-step.active-step { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- Notice -->
+<div class="notice-bar">
+  <span class="tag">💬 LIVE</span>
+
+<!-- STICKY WHATSAPP -->
+<div class="wa-sticky">
+  <div class="wa-tooltip">Talk to us on WhatsApp ✨</div>
+  <button class="wa-bubble-btn" onclick="openLeadModal()" title="Chat on WhatsApp">💬</button>
+</div>
+
+<!-- LEAD CAPTURE MODAL -->
+<div class="modal-overlay" id="leadModal" onclick="closeLeadModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeLeadModal()">✕</button>
+      <h2>Let's Find You the Right Tenders 🎯</h2>
+      <p>Fill in your details and we'll reach out via WhatsApp with matched opportunities.</p>
+    </div>
+    <div class="modal-body">
+      <div class="form-field">
+        <label>I am a…</label>
+        <div class="role-btns">
+          <button class="role-btn selected" onclick="selectRole(this,'supplier')">🏭 Supplier</button>
+          <button class="role-btn" onclick="selectRole(this,'buyer')">🏢 Buyer</button>
+          <button class="role-btn" onclick="selectRole(this,'both')">🤝 Both</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Full Name *</label>
+          <input type="text" id="lc-name" placeholder="Jane Wanjiru">
+        </div>
+        <div class="form-field">
+          <label>Company Name</label>
+          <input type="text" id="lc-company" placeholder="Acme Ltd">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>WhatsApp Number *</label>
+        <input type="tel" id="lc-phone" placeholder="+254 7XX XXX XXX" value="+254">
+      </div>
+      <div class="form-field">
+        <label>Primary Sector</label>
+        <select id="lc-sector">
+          <option value="">Select a category…</option>
+          <option>Construction & Real Estate</option>
+          <option>ICT & Technology</option>
+          <option>Health & Pharmaceuticals</option>
+          <option>Agriculture & Agribusiness</option>
+          <option>Logistics & Supply Chain</option>
+          <option>Consultancy & Professional Services</option>
+          <option>Manufacturing</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>What are you looking for? (optional)</label>
+        <textarea id="lc-msg" placeholder="e.g. We supply office furniture and want tender alerts for contracts above KES 2M…"></textarea>
+      </div>
+      <button class="wa-submit-btn" onclick="submitLead()">
+        <span>💬</span> Send to WhatsApp & Get Matched
+      </button>
+      <div class="modal-trust">
+        <div class="dot"></div>
+        We reply within 5 minutes · Your details are private & never shared
+      </div>
+    </div>
+  </div>
+</div>
+  💬 Get matched to live tenders instantly — <strong style="cursor:pointer;text-decoration:underline" onclick="openLeadModal()">Chat us on WhatsApp now →</strong>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span class="dot"></span> ProcureHub</a>
+  <div class="nav-links">
+    <a href="#tenders">Tenders</a>
+    <a href="#suppliers">Suppliers</a>
+    <a href="#buyers">Buyers</a>
+    <a href="#connect">WhatsApp</a>
+    <a href="#" class="btn btn-outline">Sign In</a>
+    <a href="#" class="btn btn-primary">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🌍 Africa's Leading eProcurement Platform</div>
+    <h1 class="hero-title">Smart<br>Procurement.<br><span class="accent">Better Results.</span></h1>
+    <p class="hero-sub">Connect with verified suppliers, manage tenders end-to-end, and streamline payments — all on one trusted platform built for African businesses.</p>
+    <div class="hero-actions">
+      <a href="#tenders" class="btn btn-primary btn-lg">Browse Tenders</a>
+      <button onclick="openLeadModal()" class="btn btn-outline btn-lg">💬 Chat on WhatsApp</button>
+    </div>
+    <div class="search-bar-wrap">
+      <svg width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search tenders, categories, or suppliers…" style="margin-left:10px">
+      <button class="btn btn-primary" style="border-radius:10px;padding:10px 18px">Search</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">4,200+</div><div class="stat-lbl">Active Tenders</div></div>
+      <div class="stat-item"><div class="stat-num">18K+</div><div class="stat-lbl">Verified Suppliers</div></div>
+      <div class="stat-item"><div class="stat-num">KES 2B+</div><div class="stat-lbl">Contracts Awarded</div></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="float-card float-card-1">
+      <p>Total Bids Today</p>
+      <div class="big">347</div>
+      <div style="font-size:0.7rem;color:#10B981;font-weight:600">▲ 12% from yesterday</div>
+    </div>
+    <div class="hero-card-main">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <h3 style="font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:700">Live Tenders</h3>
+        <span class="badge badge-open" style="animation:pulse 2s ease infinite">● Live</span>
+      </div>
+      <div class="tender-item">
+        <div class="tender-icon ti-green">🏗️</div>
+        <div class="tender-info"><h4>Office Park Fit-Out — Westlands</h4><p>Closing: 3 days left</p></div>
+        <div class="tender-badge"><span class="badge badge-open">Open</span></div>
+      </div>
+      <div class="tender-item">
+        <div class="tender-icon ti-amber">☕</div>
+        <div class="tender-info"><h4>Coffee Processing Equipment — Dormans</h4><p>Closing: 7 days left</p></div>
+        <div class="tender-badge"><span class="badge badge-closing">Closing</span></div>
+      </div>
+      <div class="tender-item">
+        <div class="tender-icon ti-blue">💻</div>
+        <div class="tender-info"><h4>Cloud Migration — Equity Bank</h4><p>Posted today</p></div>
+        <div class="tender-badge"><span class="badge badge-new">New</span></div>
+      </div>
+      <div class="tender-item">
+        <div class="tender-icon ti-coral">🛒</div>
+        <div class="tender-info"><h4>FMCG Logistics — Naivas Group</h4><p>Awarded recently</p></div>
+        <div class="tender-badge"><span class="badge badge-awarded">Awarded</span></div>
+      </div>
+    </div>
+    <div class="float-card float-card-2">
+      <p>WhatsApp Support</p>
+      <div class="mpesa" style="color:#25D366">
+        <div class="mpesa-dot" style="background:#25D366"></div> Online Now
+      </div>
+      <div style="font-size:0.7rem;color:rgba(0,0,0,0.4);margin-top:4px">Avg. reply in &lt; 5 min</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="how">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title" style="color:white">Procurement made<br>effortlessly simple</h2>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🏢</div>
+      <h3>Register & Verify</h3>
+      <p>Create your account, submit KYC documents, and get verified as a buyer or supplier in under 24 hours.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">📋</div>
+      <h3>Post or Browse Tenders</h3>
+      <p>Buyers publish tenders with full specs. Suppliers receive instant alerts matching their categories.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">📤</div>
+      <h3>Submit Proposals</h3>
+      <p>Upload bid documents securely. Pay bid fees instantly via M-Pesa, card, or bank transfer.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon">⚖️</div>
+      <h3>Evaluate & Award</h3>
+      <p>Automated scoring tools help committees shortlist, evaluate, and award transparently.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">05</div>
+      <div class="step-icon">🌟</div>
+      <h3>Rate & Build Reputation</h3>
+      <p>Both parties rate each other post-contract. High ratings unlock premium tender access.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVE TENDERS -->
+<section id="tenders" style="background:var(--surface)">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Opportunities</div>
+      <h2 class="section-title">Active Tenders</h2>
+      <p class="section-sub">Browse verified procurement opportunities across all sectors.</p>
+    </div>
+    <a href="#" class="btn btn-outline">View All Tenders →</a>
+  </div>
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterTenders(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterTenders(this,'construction')">Construction</button>
+    <button class="filter-btn" onclick="filterTenders(this,'ict')">ICT</button>
+    <button class="filter-btn" onclick="filterTenders(this,'health')">Health</button>
+    <button class="filter-btn" onclick="filterTenders(this,'agriculture')">Agriculture</button>
+    <button class="filter-btn" onclick="filterTenders(this,'consultancy')">Consultancy</button>
+  </div>
+  <div class="tenders-grid reveal" id="tendersGrid">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- TOP RATED SUPPLIERS & BUYERS -->
+<section class="ratings-section" id="suppliers">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Community</div>
+      <h2 class="section-title">Top Rated Partners</h2>
+      <p class="section-sub">Recognised for reliability, performance, and integrity on the platform.</p>
+    </div>
+  </div>
+  <div style="margin-bottom:36px" class="reveal">
+    <div class="ratings-tabs">
+      <button class="rtab active" onclick="switchTab(this,'suppliers')">🏭 Top Suppliers</button>
+      <button class="rtab" onclick="switchTab(this,'buyers')">🏛️ Top Buyers</button>
+    </div>
+  </div>
+  <div class="rated-grid reveal" id="suppliersGrid"></div>
+  <div class="rated-grid buyers-panel reveal" id="buyersGrid"></div>
+</section>
+
+<!-- WHATSAPP FUNNEL -->
+<section class="payment-section" id="connect">
+  <div class="reveal">
+    <div class="section-label" style="color:#25D366">WhatsApp Concierge</div>
+    <h2 class="section-title">Get Matched to the Right<br>Tenders — Instantly</h2>
+    <p class="section-sub">Skip the noise. Tell us what you need and our team will hand-pick live opportunities for you via WhatsApp.</p>
+  </div>
+  <div class="payment-grid reveal">
+    <div class="pay-features">
+      <div class="pay-feat">
+        <div class="pay-feat-icon" style="background:rgba(37,211,102,0.15)">🎯</div>
+        <div>
+          <h4>Personalised Tender Matching</h4>
+          <p>Share your category and capacity — we'll send you curated tenders that fit your profile, not bulk lists.</p>
+        </div>
+      </div>
+      <div class="pay-feat">
+        <div class="pay-feat-icon" style="background:rgba(37,211,102,0.15)">⚡</div>
+        <div>
+          <h4>Real-Time Bid Alerts</h4>
+          <p>New tenders in your sector? You'll know within minutes, not days. Never miss a closing deadline again.</p>
+        </div>
+      </div>
+      <div class="pay-feat">
+        <div class="pay-feat-icon" style="background:rgba(37,211,102,0.15)">🤝</div>
+        <div>
+          <h4>Supplier & Buyer Introductions</h4>
+          <p>Looking for a qualified supplier or a serious buyer? Our concierge team handles warm introductions.</p>
+        </div>
+      </div>
+      <div class="pay-feat">
+        <div class="pay-feat-icon" style="background:rgba(37,211,102,0.15)">📋</div>
+        <div>
+          <h4>Bid Document Guidance</h4>
+          <p>First time bidding? We'll walk you through requirements, checklists, and compliance step by step.</p>
+        </div>
+      </div>
+    </div>
+    <div class="payment-visual" id="waFunnelBox">
+      <div class="mpesa-header">
+        <div class="mpesa-logo" style="background:#25D366;font-size:1.5rem">💬</div>
+        <div><h3>Start the Conversation</h3><p>Avg. response time under 5 minutes</p></div>
+      </div>
+      <!-- Step indicator -->
+      <div id="wa-steps">
+        <div class="pay-step wa-funnel-step active-step" data-step="1">
+          <div class="pay-step-icon">1️⃣</div>
+          <div class="pay-step-text"><h4>Tell us who you are</h4><p>Supplier looking for tenders, or buyer sourcing suppliers?</p></div>
+        </div>
+        <div class="pay-step wa-funnel-step" data-step="2">
+          <div class="pay-step-icon">2️⃣</div>
+          <div class="pay-step-text"><h4>Share your category</h4><p>Construction, ICT, Health, Agriculture, Consultancy…</p></div>
+        </div>
+        <div class="pay-step wa-funnel-step" data-step="3">
+          <div class="pay-step-icon">3️⃣</div>
+          <div class="pay-step-text"><h4>Get matched</h4><p>We send you live, filtered opportunities direct to WhatsApp</p></div>
+        </div>
+        <div class="pay-step wa-funnel-step" data-step="4">
+          <div class="pay-step-icon">🏆</div>
+          <div class="pay-step-text"><h4>Win contracts</h4><p>Submit bids with expert support from our procurement team</p></div>
+        </div>
+      </div>
+      <button class="btn" onclick="openLeadModal()" style="width:100%;justify-content:center;margin-top:24px;background:#25D366;color:white;font-size:1rem;padding:14px 0;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:700">
+        💬 Chat on WhatsApp Now
+      </button>
+      <div style="text-align:center;margin-top:12px;font-size:0.75rem;color:rgba(255,255,255,0.35)">+254 704 463 612 · Free to message</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to transform your procurement?</h2>
+  <p>Join thousands of buyers and suppliers already winning on ProcureHub.</p>
+  <div class="cta-actions">
+    <button onclick="openLeadModal()" class="btn btn-lg" style="background:#25D366;color:white;font-family:'Outfit',sans-serif;font-weight:700">💬 Chat on WhatsApp</button>
+    <a href="#" class="btn btn-white btn-lg">Start for Free</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo"><span class="dot"></span> ProcureHub</a>
+      <p>Africa's most trusted eProcurement platform, connecting buyers and suppliers with transparency, speed, and reliability.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="#">Browse Tenders</a>
+      <a href="#">Post a Tender</a>
+      <a href="#">Supplier Directory</a>
+      <a href="#">Buyer Profiles</a>
+      <a href="#">API Access</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Contact</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Compliance</a>
+      <a href="#">Security</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ProcureHub Ltd. All rights reserved. Nairobi, Kenya.</p>
+    <div class="footer-socials">
+      <a class="social-btn" href="#">𝕏</a>
+      <a class="social-btn" href="#">in</a>
+      <a class="social-btn" href="#">f</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const tenders = [
+  { cat:'construction', icon:'🏗️', title:'Office Park Development — Phase 2 Fit-Out', org:'Acacia Real Estate Group', days:5, bids:23, value:'KES 45M', badge:'open' },
+  { cat:'ict', icon:'💻', title:'Enterprise Cloud Migration & IT Infrastructure', org:'Equity Bank Kenya', days:8, bids:17, value:'KES 12.4M', badge:'new' },
+  { cat:'health', icon:'💊', title:'Private Hospital Consumables & PPE Supply', org:'AAR Healthcare', days:12, bids:41, value:'KES 8.7M', badge:'open' },
+  { cat:'agriculture', icon:'🌾', title:'Export-Grade Coffee Processing Equipment', org:'Dormans Coffee Ltd', days:3, bids:9, value:'KES 22M', badge:'closing' },
+  { cat:'consultancy', icon:'📊', title:'Market Entry Strategy — East Africa Expansion', org:'Safaricom PLC', days:15, bids:6, value:'KES 3.2M', badge:'new' },
+  { cat:'construction', icon:'🏢', title:'Warehouse & Cold-Chain Facility — Mombasa', org:'Twiga Foods', days:20, bids:34, value:'KES 67M', badge:'open' },
+];
+
+function renderTenders(items){
+  const g = document.getElementById('tendersGrid');
+  g.innerHTML = items.map(t => `
+    <div class="tender-card">
+      <div class="tc-header">
+        <div>
+          <div class="tc-category">${t.cat}</div>
+        </div>
+        <span class="badge badge-${t.badge}">${t.badge.charAt(0).toUpperCase()+t.badge.slice(1)}</span>
+      </div>
+      <div style="font-size:2rem;margin-bottom:10px">${t.icon}</div>
+      <div class="tc-title">${t.title}</div>
+      <div class="tc-meta">
+        <span class="tc-meta-item">🏛️ ${t.org}</span>
+        <span class="tc-meta-item">📅 ${t.days} days left</span>
+        <span class="tc-meta-item">📤 ${t.bids} bids</span>
+      </div>
+      <div class="tc-footer">
+        <div><div class="tc-value-lbl">Estimated Value</div><div class="tc-value">${t.value}</div></div>
+        <a href="#" class="btn btn-primary" style="padding:9px 18px;font-size:0.82rem">View →</a>
+      </div>
+    </div>
+  `).join('');
+}
+renderTenders(tenders);
+
+function filterTenders(btn, cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTenders(cat==='all'?tenders:tenders.filter(t=>t.cat===cat));
+}
+
+// Suppliers
+const suppliers = [
+  { rank:1, icon:'🏗️', color:'#D1FAE5', name:'TechBuild Africa Ltd', type:'Construction & Engineering', stars:'★★★★★', rating:'4.9', contracts:87, value:'KES 1.2B' },
+  { rank:2, icon:'💻', color:'#DBEAFE', name:'DataLink Systems', type:'ICT Solutions', stars:'★★★★★', rating:'4.8', contracts:62, value:'KES 340M' },
+  { rank:3, icon:'💊', color:'#FEE2E2', name:'MedCorp Supplies', type:'Pharmaceuticals', stars:'★★★★☆', rating:'4.7', contracts:110, value:'KES 890M' },
+  { rank:4, icon:'🌾', color:'#FEF3C7', name:'AgriPrime Kenya', type:'Agricultural Supplies', stars:'★★★★☆', rating:'4.6', contracts:45, value:'KES 210M' },
+];
+
+const buyers = [
+  { rank:1, icon:'📡', color:'#EDE9FE', name:'Safaricom PLC', type:'Telecoms & Technology', stars:'★★★★★', rating:'4.9', tenders:124, spend:'KES 3.4B' },
+  { rank:2, icon:'🏦', color:'#D1FAE5', name:'Equity Bank Kenya', type:'Financial Services', stars:'★★★★★', rating:'4.8', tenders:89, spend:'KES 1.8B' },
+  { rank:3, icon:'🛒', color:'#FEE2E2', name:'Naivas Supermarkets', type:'Retail & FMCG', stars:'★★★★☆', rating:'4.7', tenders:67, spend:'KES 920M' },
+  { rank:4, icon:'☕', color:'#FEF3C7', name:'Dormans Coffee Ltd', type:'Agriculture & Export', stars:'★★★★☆', rating:'4.6', tenders:41, spend:'KES 540M' },
+];
+
+function renderRated(arr, gridId, isBuyer){
+  const rankClass = ['rank-gold','rank-silver','rank-bronze',''];
+  document.getElementById(gridId).innerHTML = arr.map((s,i) => `
+    <div class="rated-card">
+      <div class="rc-rank ${rankClass[i]||'rank-bronze'}">#${s.rank}</div>
+      <div class="rc-avatar" style="background:${s.icon?s.color:'#F3F4F6'}">${s.icon}</div>
+      <div class="rc-name">${s.name}</div>
+      <div class="rc-type">${s.type}</div>
+      <div class="rc-stars">${s.stars} <span style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--ink);font-size:0.85rem">${s.rating}</span></div>
+      <div class="rc-stats">
+        ${isBuyer
+          ? `<div class="rc-stat"><div class="v">${s.tenders}</div><div class="l">Tenders Posted</div></div>
+             <div class="rc-stat"><div class="v">${s.spend}</div><div class="l">Total Spend</div></div>`
+          : `<div class="rc-stat"><div class="v">${s.contracts}</div><div class="l">Contracts Won</div></div>
+             <div class="rc-stat"><div class="v">${s.value}</div><div class="l">Total Value</div></div>`
+        }
+      </div>
+      <div class="rc-verified">✅ Verified ${isBuyer?'Buyer':'Supplier'}</div>
+    </div>
+  `).join('');
+}
+renderRated(suppliers,'suppliersGrid',false);
+renderRated(buyers,'buyersGrid',true);
+
+function switchTab(btn, tab){
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('suppliersGrid').style.display = tab==='suppliers'?'grid':'none';
+  const bg = document.getElementById('buyersGrid');
+  bg.style.display = tab==='buyers'?'grid':'none';
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── LEAD MODAL ──
+let selectedRole = 'supplier';
+function openLeadModal(){
+  document.getElementById('leadModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLeadModal(e){
+  if(!e || e.target === document.getElementById('leadModal')){
+    document.getElementById('leadModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+function selectRole(btn, role){
+  selectedRole = role;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function submitLead(){
+  const name    = document.getElementById('lc-name').value.trim();
+  const phone   = document.getElementById('lc-phone').value.trim();
+  const company = document.getElementById('lc-company').value.trim();
+  const sector  = document.getElementById('lc-sector').value;
+  const msg     = document.getElementById('lc-msg').value.trim();
+
+  if(!name){ alert('Please enter your name.'); return; }
+  if(!phone || phone.length < 8){ alert('Please enter a valid WhatsApp number.'); return; }
+
+  const roleLabel = selectedRole === 'supplier' ? 'Supplier' : selectedRole === 'buyer' ? 'Buyer' : 'Supplier & Buyer';
+  const waMsg = encodeURIComponent(
+    `Hi ProcureHub! 👋\n\n` +
+    `*Name:* ${name}\n` +
+    (company ? `*Company:* ${company}\n` : '') +
+    `*Role:* ${roleLabel}\n` +
+    (sector ? `*Sector:* ${sector}\n` : '') +
+    (msg ? `*Note:* ${msg}\n` : '') +
+    `\nI'd like to be matched to relevant tenders. Please get me started!`
+  );
+  window.open(`https://wa.me/254704463612?text=${waMsg}`, '_blank');
+  closeLeadModal();
+}
+
+// ── WA FUNNEL STEP ANIMATION ──
+let currentStep = 1;
+setInterval(()=>{
+  document.querySelectorAll('.wa-funnel-step').forEach(s=>s.classList.remove('active-step'));
+  currentStep = currentStep >= 4 ? 1 : currentStep + 1;
+  const active = document.querySelector(`.wa-funnel-step[data-step="${currentStep}"]`);
+  if(active) active.classList.add('active-step');
+}, 2000);
+
+// Hide tooltip after 4s
+setTimeout(()=>{
+  const t = document.querySelector('.wa-tooltip');
+  if(t) t.style.display='none';
+}, 4000);
+</script>
+</body>
+</html>
